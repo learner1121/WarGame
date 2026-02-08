@@ -1,4 +1,4 @@
-package com.gautam.wargame.userInterface
+package com.gautam.wargame.mission.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.gautam.wargame.mission.ui.SignupViewModel
 
 @Composable
 fun AuthScreen(

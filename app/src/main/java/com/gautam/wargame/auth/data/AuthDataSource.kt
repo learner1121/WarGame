@@ -1,5 +1,6 @@
 package com.gautam.wargame.auth.data
 
+import android.annotation.SuppressLint
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
@@ -9,7 +10,8 @@ import javax.inject.Inject
 class AuthDataSource @Inject constructor(
     private val firebaseAuth: FirebaseAuth
 ){
-    suspend fun signIn(email: String,password:String): FirebaseUser?{
+    @SuppressLint("SuspiciousIndentation")
+    suspend fun signIn(email: String, password:String): FirebaseUser?{
         val result = firebaseAuth
             .signInWithEmailAndPassword(email,password)
             .await()

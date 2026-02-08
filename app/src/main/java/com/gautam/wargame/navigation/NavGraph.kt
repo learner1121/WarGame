@@ -1,27 +1,50 @@
 package com.gautam.wargame.navigation
 
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.gautam.wargame.mission.ui.CreateMissionScreen
+import com.gautam.wargame.mission.ui.AuthScreen
 import com.gautam.wargame.mission.ui.DashboardScreen
+import com.gautam.wargame.mission.ui.CreateMissionScreen
 import com.gautam.wargame.mission.ui.MissionListScreen
-import com.gautam.wargame.userInterface.AuthScreen
+import com.google.firebase.auth.FirebaseAuth
 
 @Composable
-fun NavGraph(){
+fun NavGraph() {
     val navController = rememberNavController()
+
+    var isLoggedIn by remember {
+        mutableStateOf(FirebaseAuth.getInstance().currentUser != null)
+    }
+
+    // 🔑 Listen to Firebase auth state
+    DisposableEffect(Unit) {
+        val listener = FirebaseAuth.AuthStateListener { auth ->
+            isLoggedIn = auth.currentUser != null
+        }
+        FirebaseAuth.getInstance().addAuthStateListener(listener)
+        onDispose { FirebaseAuth.getInstance().removeAuthStateListener(listener) }
+    }
+
+    // 🔁 React to auth changes
+    LaunchedEffect(isLoggedIn) {
+        navController.navigate(
+            if (isLoggedIn) DASHBOARD_ROUTE else AUTH_ROUTE
+        ) {
+            popUpTo(0) { inclusive = true }
+        }
+    }
+
     NavHost(
         navController = navController,
-        startDestination = AUTH_ROUTE
-    ){
+        startDestination = if (isLoggedIn) DASHBOARD_ROUTE else AUTH_ROUTE
+    ) {
+
         composable(AUTH_ROUTE) {
             AuthScreen(
                 onAuthSuccess = {
-                    navController.navigate(DASHBOARD_ROUTE) {
-                        popUpTo(AUTH_ROUTE) { inclusive = true }
-                    }
+                    // no manual navigation needed
                 }
             )
         }

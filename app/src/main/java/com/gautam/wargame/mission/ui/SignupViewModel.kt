@@ -1,9 +1,10 @@
-package com.gautam.wargame.userInterface
+package com.gautam.wargame.mission.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gautam.wargame.auth.data.AuthRepository
 import com.gautam.wargame.auth.domain.AuthResult
+import com.gautam.wargame.util.AuthState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

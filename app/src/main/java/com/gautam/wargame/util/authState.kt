@@ -1,4 +1,4 @@
-package com.gautam.wargame.userInterface
+package com.gautam.wargame.util
 
 data class AuthState(
     val isLoading: Boolean = false,
