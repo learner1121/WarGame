@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "241091111373",
+    "project_id": "war-game-980ea",
+    "storage_bucket": "war-game-980ea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:241091111373:android:d53eb484eaa56394613c84",
+        "android_client_info": {
+          "package_name": "com.gautam.wargame"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-D9PNQpcZVLVwBlX7YlPT7qBMywbpdxM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
